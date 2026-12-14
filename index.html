@@ -1,0 +1,257 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>NTC MCQ practice</title>
+<meta name="claude:search" content="A practice app for the Nepal Telecom (NTC) Computer Engineer level 7 Loksewa Paper I multiple-choice section. Pick one of 50 sets of 50 questions, answer on an OMR-style bubble sheet against a 45-minute timer with negative marking, then review every answer with explanations. Also has topic drills for general awareness and mathematics and statistics. Looks like a crimson exam booklet with a bubble answer sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, exam-hall serious
+   IDEA a Loksewa question booklet with its OMR bubble answer sheet
+   PICTURE the 50-set grid drawn as a bubble sheet; in a test, the live answer sheet
+   COLOUR white paper, flag crimson band, flag blue for marked bubbles, green/red for review
+   TYPE Mukta 800 + Mukta
+   LAYOUT laptop: crimson band with title + figures, sheet grid below; test = question left, sheet right. Phone: stacked, sheet folds under the question */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12141a);--paper:light-dark(#f6f4f1,#1b1e26);--ink:light-dark(#16182a,#eceaf0);--mute:light-dark(#5d5f6e,#a5a7b4);--line:light-dark(#d9d6d2,#30343f);--red:light-dark(#b8122b,#d93a50);--band:#a8102a;--blue:light-dark(#1d3a92,#7d9bf0);--ok:light-dark(#15803d,#4ade80);--bad:light-dark(#c2410c,#fb923c);--okbg:light-dark(#e7f6ec,#14301f);--badbg:light-dark(#fdeee5,#3a2113)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.g{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.band{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem);padding-bottom:2rem}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+h1{font-weight:800;font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.band p{margin:0;font-size:17px;color:#ffe3e7;max-width:34em}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{border-top:2px solid rgba(255,255,255,.55);padding-top:8px}
+.fig b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig span{font-size:14px;color:#ffd5db}
+.rules{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px;color:#ffe3e7}
+.rules i{font-style:normal;font-weight:800;color:#fff}
+main{padding-block:28px 56px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+h2{font-size:24px;font-weight:800;margin:0;letter-spacing:-.01em}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 16px;border-radius:999px;font-weight:600;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hint{color:var(--mute);font-size:15px;margin:-6px 0 14px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 8px}
+.set{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;border-radius:8px}
+.set:hover .bub{border-color:var(--red)}
+.set:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bub{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.set.done .bub{background:var(--blue);border-color:var(--blue);color:#fff}
+.set.lo .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.set small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.drills{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;margin-top:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 12px;font-weight:600;min-height:40px;text-align:left}
+.chip:hover{border-color:var(--red)}
+.chip small{color:var(--mute);font-weight:400;margin-left:6px}
+.note{margin-top:28px;font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;max-width:70em}
+/* test */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--band);color:#fff;padding-block:10px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--band);z-index:6}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .ttl{font-weight:800;font-size:18px;flex:1 1 180px}
+.clock{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock.warn{color:#ffd23f}
+.top .cnt{font-size:15px;color:#ffd5db;white-space:nowrap}
+.btn{border:0;border-radius:8px;padding:9px 16px;font-weight:700;min-height:42px;background:var(--ink);color:var(--bg)}
+.btn.light{background:#fff;color:var(--band)}
+.btn.line{background:none;border:1.5px solid var(--ink);color:var(--ink)}
+.btn.warn{background:#ffd23f;color:#3a1500}
+.test{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;padding-block:24px 56px;align-items:start}
+.qhead{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:15px;margin-bottom:8px}
+.qhead b{color:var(--red);font-weight:800}
+.qtext{font-size:clamp(20px,2.2vw,24px);font-weight:600;line-height:1.35;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:56px;font-size:17px}
+.opt:hover{border-color:var(--blue)}
+.opt .l{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+.opt.sel{border-color:var(--blue)}
+.opt.sel .l{background:var(--blue);border-color:var(--blue);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .l{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+.expl{margin-top:16px;padding:12px 16px;border-left:4px solid var(--blue);background:var(--paper);border-radius:0 8px 8px 0}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.nav .sp{flex:1}
+.omr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.omr h3{margin:0 0 8px;font-size:16px;font-weight:800;display:flex;justify-content:space-between}
+.omr h3 span{font-weight:500;color:var(--mute);font-size:14px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.row{display:grid;grid-template-columns:24px repeat(4,22px);gap:4px;align-items:center;border:0;background:none;padding:2px 3px;border-radius:5px;font-size:13px;font-variant-numeric:tabular-nums}
+.row.cur{background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.row span:first-child{text-align:right;color:var(--mute);font-weight:600}
+.row i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mute);font-style:normal;font-size:10px;display:grid;place-items:center;color:var(--mute)}
+.row i.f{background:var(--blue);border-color:var(--blue);color:#fff}
+.row i.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.row i.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.row i.key{border-color:var(--ok);border-width:2.5px;color:var(--ok)}
+.split{font-size:12px;color:var(--mute);grid-column:1/-1;margin:6px 0 2px;border-top:1px dashed var(--line);padding-top:4px}
+details.omrfold summary{display:none}
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.score{font-size:clamp(64px,10vw,104px);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.score small{font-size:.35em;color:var(--mute);letter-spacing:0}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:10px;margin:18px 0}
+.tally div{border-top:3px solid var(--line);padding-top:6px}
+.tally b{display:block;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.tally span{font-size:14px;color:var(--mute)}
+.tally .c1{border-color:var(--ok)}.tally .c2{border-color:var(--bad)}
+.topics{display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.track{height:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.track .a{background:var(--ok)}.track .b{background:var(--bad)}
+.trow em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.review{margin-top:36px}
+.ritem{border-top:1px solid var(--line);padding:16px 0}
+.ritem .qtext{font-size:18px;margin-bottom:8px}
+.ritem p{margin:4px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:4px;padding:1px 8px;margin-right:6px}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--badbg);color:var(--bad)}.tag.bl{background:var(--paper);color:var(--mute)}
+.load{padding:80px 0;font-size:18px;color:var(--mute)}
+@media(max-width:900px){.test{grid-template-columns:minmax(0,1fr)}.omr{position:static}details.omrfold summary{display:block;font-weight:800;padding:10px 0;cursor:pointer}.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.band .wrap{grid-template-columns:minmax(0,1fr)}.sheet{grid-template-columns:repeat(5,minmax(0,1fr))}.drills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bub{width:46px;height:46px;font-size:17px}.sheet{padding:12px 8px}.top .ttl{font-size:16px}.rows{gap:2px 6px}.row{grid-template-columns:22px repeat(4,20px);gap:3px}.row i{width:19px;height:19px}}
+</style>
+
+<div id="app"><div class="g"><div class="wrap load">Loading question bank…</div></div></div>
+
+<script src="gen.js"></script>
+<script>
+{
+const TOP={geo:'Nepal geography',wgeo:'World geography',demo:'Society & population',res:'Natural resources',hist:'History of Nepal',whist:'World history',cult:'Culture & heritage',econ:'Economy & planning',gov:'Constitution & governance',org:'International organizations',env:'Environment & SDGs',sci:'Science & technology',tel:'Telecom & ICT',gg:'Good governance'};
+const MT={mA:'Arithmetic',mC:'Calculus & equations',mG:'Coordinate geometry',mT:'Transforms & series',mS:'Statistics',mP:'Probability'};
+const lab=t=>TOP[t]||MT[t]||t;
+const L='ABCD';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=document.getElementById('app');
+const KEY='ntc-paper1-mcq';
+let bank=[],S={view:'home',mode:'exam'},tick=null;
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+store.best=store.best||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const score=t=>{let c=0,w=0,b=0;t.qs.forEach((q,i)=>{const a=t.ans[i];a==null?b++:a===q.a?c++:w++});return{c,w,b,s:Math.round((c-0.2*w)*10)/10}};
+
+function home(){
+  const done=Object.keys(store.best).filter(k=>/^\d+$/.test(k));
+  const vals=done.map(k=>store.best[k]);
+  const best=vals.length?Math.max(...vals):null,avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+  const cnt={};bank.forEach(b=>cnt[b.t]=(cnt[b.t]||0)+1);
+  let h=`<header class="band g"><div class="wrap"><div><h1>NTC Paper I MCQ practice</h1><p>Computer Engineer, level 7. Section A: 30 general awareness and 20 mathematics &amp; statistics questions per set, as in the syllabus.</p>
+  <div class="rules"><span><i>+1</i> correct</span><span><i>−0.2</i> wrong</span><span><i>0</i> blank</span><span><i>45 min</i> for 50 questions</span></div></div>
+  <div class="figs"><div class="fig"><b>${done.length}/50</b><span>sets attempted</span></div><div class="fig"><b>${best==null?'—':best}</b><span>best score /50</span></div><div class="fig"><b>${avg==null?'—':avg.toFixed(1)}</b><span>average best</span></div></div></div></header>
+  <main class="g"><div class="wrap"><div class="bar"><h2>Choose a set</h2><div class="seg" role="group" aria-label="Mode">
+  <button data-mode="exam" aria-pressed="${S.mode==='exam'}">Exam</button><button data-mode="practice" aria-pressed="${S.mode==='practice'}">Practice</button></div></div>
+  <p class="hint">${S.mode==='exam'?'Exam: 45-minute timer, answers revealed after you submit.':'Practice: no timer, the answer and explanation show as soon as you pick.'}</p><div class="sheet">`;
+  for(let k=1;k<=50;k++){const b=store.best[k];h+=`<button class="set ${b==null?'':b<20?'lo':'done'}" data-set="${k}" aria-label="Set ${k}${b==null?'':', best '+b}"><span class="bub">${k}</span><small>${b==null?'not tried':b+' /50'}</small></button>`}
+  h+=`</div><div class="drills"><div><h2>General awareness drills</h2><div class="chips">${Object.keys(TOP).map(t=>`<button class="chip" data-drill="${t}">${TOP[t]}<small>${cnt[t]||0}</small></button>`).join('')}</div></div>
+  <div><h2>Maths &amp; statistics drills</h2><div class="chips">${Object.keys(MT).map(t=>`<button class="chip" data-drill="${t}">${MT[t]}</button>`).join('')}</div></div></div>
+  <p class="note">Each drill is 20 questions in practice mode. General awareness comes from a checked bank of ${bank.length} questions, so sets share questions in different mixes; maths questions are generated fresh with worked answers. Current affairs (syllabus 1.4.3) and NTC institutional topics are not included. Scores are saved in this browser only.</p></div></main>`;
+  app.innerHTML=h;
+}
+
+function start(title,qs,mode,id){
+  S={view:'test',mode:S.mode,t:{title,qs,ans:Array(qs.length).fill(null),mode,id,cur:0,start:Date.now(),dur:mode==='exam'?qs.length*54:0,confirm:false}};
+  render();window.scrollTo(0,0);
+}
+function testView(){
+  const t=S.t,q=t.qs[t.cur],a=t.ans[t.cur],pr=t.mode==='practice',shown=pr&&a!=null;
+  const left=t.dur?t.dur-(Date.now()-t.start)/1000:0,n=t.ans.filter(x=>x!=null).length;
+  let h=`<div class="top g"><div class="wrap"><div class="ttl">${esc(t.title)}</div>${t.dur?`<div class="clock${left<300?' warn':''}" id="clock">${mmss(left)}</div>`:''}<div class="cnt">${n}/${t.qs.length} answered</div>
+  <button class="btn ${t.confirm?'warn':'light'}" data-act="submit">${t.confirm?`Confirm submit${t.qs.length-n?' ('+(t.qs.length-n)+' blank)':''}`:'Submit'}</button>
+  ${t.confirm?'<button class="btn light" data-act="cancel">Keep going</button>':''}<button class="btn light" data-act="quit" aria-label="Leave">✕</button></div></div>
+  <div class="g"><div class="wrap test"><section><div class="qhead"><span><b>Q${t.cur+1}</b> of ${t.qs.length}</span><span>${esc(lab(q.t))}</span></div>
+  <p class="qtext">${esc(q.q)}</p><div class="opts">`;
+  q.o.forEach((o,i)=>{let c='';if(shown){if(i===q.a)c='right';else if(i===a)c='wrong'}else if(i===a)c='sel';
+    h+=`<button class="opt ${c}" data-opt="${i}" ${shown?'disabled':''}><span class="l">${L[i]}</span><span>${esc(o)}</span></button>`});
+  h+=`</div>${shown?`<div class="expl"><b>${a===q.a?'Correct.':'Answer: '+L[q.a]+'.'}</b> ${esc(q.e)}</div>`:''}
+  <div class="nav"><button class="btn line" data-act="prev" ${t.cur?'':'disabled'}>← Previous</button>${!pr&&a!=null?'<button class="btn line" data-act="clear">Clear answer</button>':''}<span class="sp"></span><button class="btn" data-act="next">${t.cur<t.qs.length-1?'Next →':'Finish'}</button></div></section>
+  <details class="omrfold" ${matchMedia('(max-width:900px)').matches?'':'open'}><summary>Answer sheet · ${n}/${t.qs.length}</summary>${omr(t,false)}</details></div></div>`;
+  app.innerHTML=h;
+}
+function omr(t,review){
+  let h=`<div class="omr"><h3>Answer sheet<span>${review?'key shown':'tap a row to jump'}</span></h3><div class="rows">`;
+  const split=t.qs.findIndex(q=>q.t[0]==='m');
+  const ord=[];const half=Math.ceil(t.qs.length/2);for(let i=0;i<half;i++){ord.push(i);if(i+half<t.qs.length)ord.push(i+half)}
+  ord.forEach(i=>{const q=t.qs[i],a=t.ans[i],sh=review||(t.mode==='practice'&&a!=null);
+    h+=`<button class="row${i===t.cur&&!review?' cur':''}" data-go="${i}" aria-label="Question ${i+1}"><span>${i+1}</span>`+[0,1,2,3].map(k=>{let c='';if(sh){if(k===a)c=a===q.a?'ok':'no';else if(k===q.a)c='key'}else if(k===a)c='f';return`<i class="${c}">${L[k]}</i>`}).join('')+'</button>'});
+  h+=`</div>${split>0?`<div class="split" style="margin-top:8px">1–${split}: general awareness · ${split+1}–${t.qs.length}: maths &amp; statistics</div>`:''}</div>`;
+  return h;
+}
+function finish(){
+  const t=S.t;t.end=Date.now();t.done=true;clearInterval(tick);tick=null;
+  const r=score(t);if(t.id){const b=store.best[t.id];if(b==null||r.s>b)store.best[t.id]=r.s;save()}
+  S.view='result';S.filter='wrong';render();window.scrollTo(0,0);
+}
+function resultView(){
+  const t=S.t,r=score(t),by={};
+  t.qs.forEach((q,i)=>{const k=q.t,a=t.ans[i];by[k]=by[k]||{n:0,c:0,w:0};by[k].n++;if(a!=null)a===q.a?by[k].c++:by[k].w++});
+  const used=Math.round((t.end-t.start)/1000),max=t.qs.length;
+  let h=`<header class="band g"><div class="wrap"><div><h1>${esc(t.title)}</h1><p>${t.mode==='exam'?'Exam mode':'Practice mode'} · time used ${mmss(used)}${t.dur?' of '+mmss(t.dur):''}</p></div></div></header>
+  <main class="g"><div class="wrap"><div class="res"><div><div class="score">${r.s}<small> / ${max}</small></div>
+  <div class="tally"><div class="c1"><b>${r.c}</b><span>correct</span></div><div class="c2"><b>${r.w}</b><span>wrong (−${(r.w*0.2).toFixed(1)})</span></div><div><b>${r.b}</b><span>blank</span></div><div><b>${Math.round(r.s/max*100)}%</b><span>of marks</span></div></div>
+  <p style="color:var(--mute);margin:0 0 16px">${r.w>r.c/2?'Wrong answers cost you '+(r.w*0.2).toFixed(1)+' marks. Leaving a question blank costs nothing, so skip pure guesses.':'Paper I pass mark is 40 out of 100 across both sections.'}</p>
+  <div class="nav" style="margin-top:0">${t.id?`<button class="btn" data-act="again">Retake set ${t.id}</button>${t.id<50?`<button class="btn line" data-set="${t.id+1}">Set ${t.id+1} →</button>`:''}`:`<button class="btn" data-drill="${t.drill}">New ${esc(lab(t.drill))} drill</button>`}<button class="btn line" data-act="home">All sets</button></div></div>
+  <div><h2 style="margin-bottom:12px">By topic</h2><div class="topics">${Object.keys(by).sort((a,b)=>by[b].n-by[a].n).map(k=>{const x=by[k];return`<div class="trow"><span>${esc(lab(k))}</span><span class="track"><i class="a" style="width:${x.c/x.n*100}%"></i><i class="b" style="width:${x.w/x.n*100}%"></i></span><em>${x.c}/${x.n}</em></div>`}).join('')}</div></div></div>
+  <section class="review"><div class="bar"><h2>Review</h2><div class="seg" role="group" aria-label="Filter">${[['wrong','Wrong & blank'],['all','All']].map(f=>`<button data-filter="${f[0]}" aria-pressed="${S.filter===f[0]}">${f[1]}</button>`).join('')}</div></div>`;
+  let any=0;t.qs.forEach((q,i)=>{const a=t.ans[i];if(S.filter==='wrong'&&a===q.a)return;any++;
+    h+=`<div class="ritem"><p>${a==null?'<span class="tag bl">Blank</span>':a===q.a?'<span class="tag ok">Correct</span>':'<span class="tag no">Wrong</span>'}<span style="color:var(--mute);font-size:14px">Q${i+1} · ${esc(lab(q.t))}</span></p>
+    <p class="qtext">${esc(q.q)}</p>${a!=null&&a!==q.a?`<p>Your answer: ${L[a]}. ${esc(q.o[a])}</p>`:''}<p><b style="color:var(--ok)">Answer: ${L[q.a]}. ${esc(q.o[q.a])}</b></p><p style="color:var(--mute)">${esc(q.e)}</p></div>`});
+  if(!any)h+='<p class="ritem">Every answer was correct.</p>';
+  h+=`</section></div></main>`;app.innerHTML=h;
+}
+function render(){
+  if(S.view==='home')home();else if(S.view==='test'){testView();ensureTick()}else resultView();
+}
+function ensureTick(){
+  if(tick||!S.t||!S.t.dur||S.t.done)return;
+  tick=setInterval(()=>{const t=S.t;if(!t||t.done){clearInterval(tick);tick=null;return}
+    const left=t.dur-(Date.now()-t.start)/1000,el=document.getElementById('clock');
+    if(el){el.textContent=mmss(left);el.classList.toggle('warn',left<300)}
+    if(left<=0)finish()},1000);
+}
+function choose(i){const t=S.t;if(t.mode==='practice'&&t.ans[t.cur]!=null)return;t.ans[t.cur]=i;t.confirm=false;render()}
+function go(i){const t=S.t;t.cur=Math.max(0,Math.min(t.qs.length-1,i));t.confirm=false;render();
+  const q=document.querySelector('.qtext');if(q&&q.getBoundingClientRect().top<0)window.scrollTo({top:0})}
+
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-go]');if(!b)return;const d=b.dataset;
+  if(d.mode){S.mode=d.mode;render();return}
+  if(d.set){const k=+d.set;start('Set '+k,NTC.buildSet(bank,k),S.mode,k);return}
+  if(d.drill){const qs=NTC.buildDrill(bank,d.drill,Date.now()%1e9);start(lab(d.drill)+' drill',qs,'practice',0);S.t.drill=d.drill;return}
+  if(d.opt!=null){choose(+d.opt);return}
+  if(d.go!=null){go(+d.go);return}
+  if(d.filter){S.filter=d.filter;render();return}
+  const t=S.t;
+  switch(d.act){
+    case'prev':go(t.cur-1);break;
+    case'next':if(t.cur<t.qs.length-1)go(t.cur+1);else{t.confirm=true;render()}break;
+    case'clear':t.ans[t.cur]=null;render();break;
+    case'submit':if(t.confirm)finish();else{t.confirm=true;render()}break;
+    case'cancel':t.confirm=false;render();break;
+    case'quit':clearInterval(tick);tick=null;S={view:'home',mode:S.mode};render();break;
+    case'again':start(t.title,NTC.buildSet(bank,t.id),S.mode,t.id);break;
+    case'home':S={view:'home',mode:S.mode};render();break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(S.view!=='test'||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+  const m={a:0,b:1,c:2,d:3,'1':0,'2':1,'3':2,'4':3};
+  if(k in m){choose(m[k]);e.preventDefault()}else if(e.key==='ArrowRight'){go(S.t.cur+1)}else if(e.key==='ArrowLeft'){go(S.t.cur-1)}
+});
+window.claude?.hot?.snapshot(()=>({S,store}));
+function boot(data){
+  if(data&&data.S){S=data.S;if(S.view==='test'&&S.t&&!S.t.done)tick=null}
+  fetch('bank.json').then(r=>r.json()).then(b=>{bank=b;render()}).catch(()=>{app.innerHTML='<div class="g"><div class="wrap load">The question bank could not be loaded. Reload the page to try again.</div></div>'});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+
+</body></html>
